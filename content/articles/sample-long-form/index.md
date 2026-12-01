@@ -6,27 +6,27 @@ title: "[SAMPLE] Long-form article demonstrating the full article layout"
 authors: ["[Sample Author A]", "[Sample Author B]"]
 date: 2026-11-25
 topic: "[Sample topic]"
-summary: "Sample summary. This entry shows headings, lists, a pull quote, a table, an image with a caption, and footnotes so you can judge the article design."
+summary: "Sample subtitle. This entry shows headings, lists, a quote, a table, an image with a caption, and footnotes so you can judge the article design."
 cover: "./cover.png"
 cover_alt: "Sample abstract illustration of circuit lines"
 cover_caption: "Sample caption for the cover image."
 ---
 
-Sample text. This opening paragraph is set slightly larger than the rest and begins with a drop capital. It exists only to demonstrate the article layout; replace it by writing a new file in the `content/articles` folder. Sample text continues here so the paragraph has a realistic length and you can judge the measure, leading, and rhythm of the body copy.
+Sample text. This opening paragraph exists only to demonstrate the article layout; replace it by writing a new file in the `content/articles` folder. Sample text continues here so the paragraph has a realistic length and you can judge the measure, leading, and rhythm of the body copy.
 
-Sample text. A second paragraph returns to the regular body size. Writers can use **bold**, *italics*, and [links to other sites](https://example.com) or [links within this site](/publications/), and can cite sources with footnotes.[^1]
+Sample text. In a second paragraph, writers can use **bold**, *italics*, and [links to other sites](https://example.com) or [links within this site](/publications/), and can cite sources with footnotes.[^1]
 
 ## Sample section heading
 
-Sample text. Second-level headings automatically appear in the table of contents, which sits beside the article on wide screens and folds into a menu on phones.
+Sample text. Lines starting with ## become section headings like the one above.
 
 - Sample list item one, demonstrating a bulleted list.
 - Sample list item two, which runs a little longer so that it wraps onto a second line on narrower screens.
 - Sample list item three.
 
-> Sample pull quote. A blockquote is styled as a pull quote to break up long stretches of text.
+> Sample quote. Lines starting with > are set off with a thin red rule.
 
-Sample text. Paragraphs after a pull quote continue normally. Sample text continues here so the paragraph has a realistic length.[^2]
+Sample text. Paragraphs after a quote continue normally. Sample text continues here so the paragraph has a realistic length.[^2]
 
 ## Sample data section
 
@@ -52,7 +52,7 @@ Sample text under a third-level heading. Numbered lists work too:
 
 ## Sample conclusion
 
-Sample text. The article ends with a citation box readers can copy, followed by links to the previous and next articles.
+Sample text. The article ends with a simple link back to the publications archive.
 
 [^1]: Sample footnote. Source title, publisher, date.
 [^2]: Sample footnote with a [link](https://example.com).

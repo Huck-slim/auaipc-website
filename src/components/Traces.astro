@@ -1,32 +1,29 @@
 ---
 /* Decorative circuit traces that echo the logo's linework. Purely visual. */
-interface Props { tone?: 'dark' | 'navy'; seed?: number; class?: string }
-const { tone = 'dark', seed = 3, class: cls = 'traces' } = Astro.props;
+interface Props { seed?: number; class?: string; density?: number }
+const { seed = 3, class: cls = 'traces', density = 14 } = Astro.props;
 let s = seed * 9973;
 const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-const W = 1440, H = 640;
-const colors = tone === 'dark' ? ['#cc1220', '#3a4a66', '#f2eee3'] : ['#cc1220', '#3f6198', '#f2eee3'];
-const paths = Array.from({ length: 16 }, (_, i) => {
-  // Traces run in from the right edge, step vertically, then terminate in a node.
-  const fromRight = i % 3 !== 0;
-  let x = fromRight ? W + 10 : rnd() * W;
-  let y = fromRight ? 40 + rnd() * (H - 80) : (i % 2 ? -10 : H + 10);
+const W = 900, H = 600;
+const paths = Array.from({ length: density }, (_, i) => {
+  // Each trace enters from the right edge, steps across and up/down, and ends in a node.
+  let x = W + 10, y = 30 + rnd() * (H - 60);
   const pts = [[x, y]];
-  const segs = 2 + Math.floor(rnd() * 2);
+  const segs = 2 + Math.floor(rnd() * 3);
   for (let k = 0; k < segs; k++) {
-    if (k % 2 === 0) x = fromRight ? x - (120 + rnd() * 360) : x + (rnd() - 0.5) * 300;
-    else y = Math.max(30, Math.min(H - 30, y + (rnd() - 0.5) * 220));
+    if (k % 2 === 0) x -= 90 + rnd() * 260;
+    else y = Math.max(20, Math.min(H - 20, y + (rnd() < 0.5 ? -1 : 1) * (30 + rnd() * 110)));
     pts.push([x, y]);
   }
   const d = pts.map((p, j) => `${j ? 'L' : 'M'}${p[0].toFixed(0)} ${p[1].toFixed(0)}`).join(' ');
-  return { d, end: pts.at(-1)!, color: colors[i % 3 === 0 ? 0 : i % 3], op: i % 3 === 0 ? 0.9 : 0.5 };
+  return { d, end: pts.at(-1)!, red: i % 3 === 0 };
 });
 ---
-<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
   {paths.map((p) => (
-    <g stroke={p.color} opacity={p.op} fill="none" stroke-width="2.5">
+    <g stroke={p.red ? '#cc1220' : '#00264f'} stroke-opacity={p.red ? 0.55 : 0.28} fill="none" stroke-width="1.5">
       <path d={p.d} />
-      <circle cx={p.end[0]} cy={p.end[1]} r="7" fill="var(--trace-bg, #1d1e21)" />
+      <circle cx={p.end[0]} cy={p.end[1]} r="5" fill="var(--bg)" />
     </g>
   ))}
 </svg>

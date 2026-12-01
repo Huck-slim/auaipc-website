@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
 import Traces from '../components/Traces.astro';
 import SectionHead from '../components/SectionHead.astro';
 import EventCard from '../components/EventCard.astro';
@@ -20,10 +19,9 @@ const recent = (await getArticles()).slice(0, 3);
 const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?.link);
 ---
 <Base title={d.page_title} description={d.page_description}>
-  <section class="hero on-dark">
-    <Traces tone="dark" seed={5} />
+  <section class="hero">
+    <Traces seed={5} density={18} />
     <div class="wrap">
-      <Logo class="seal" size={352} eager />
       <div class="copy">
         {d.eyebrow && <p class="eyebrow label">{d.eyebrow}</p>}
         {d.headline && <h1 class="display">{d.headline}</h1>}
@@ -31,7 +29,7 @@ const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?
         {btns.length > 0 && (
           <div class="actions">
             {btns.map((b, i) => (
-              <a class:list={['btn', i === 0 ? 'btn--red' : 'btn--ghost']} href={href(b.link)}>{b.label} <span class="arrow" aria-hidden="true">→</span></a>
+              <a class:list={['btn', i === 0 ? '' : 'btn--ghost']} href={href(b.link)}>{b.label} <span class="arrow" aria-hidden="true">→</span></a>
             ))}
           </div>
         )}
@@ -48,7 +46,7 @@ const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?
     </section>
   )}
 
-  <section class="section section--tint" aria-labelledby="featured-h">
+  <section class="section" aria-labelledby="featured-h">
     <div class="wrap">
       <SectionHead heading={d.featured_event_heading} id="featured-h">
         {featured && L.buttons?.all_events && <a class="text-link" href={href('/events/')}>{L.buttons.all_events} <span aria-hidden="true">→</span></a>}
@@ -57,14 +55,14 @@ const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?
     </div>
   </section>
 
-  <section class="band on-dark" style="--trace-bg: var(--navy)">
-    <Traces tone="navy" seed={11} />
+  <section class="band" style="--bg: var(--bg-2)">
+    <Traces seed={11} density={10} />
     <div class="wrap">
       <div>
         {d.fellowship_heading && <h2 class="display">{d.fellowship_heading}</h2>}
         {d.fellowship_text && <p>{d.fellowship_text}</p>}
       </div>
-      {L.buttons?.fellowship_link && <a class="btn btn--red" href={href('/fellowship/')}>{L.buttons.fellowship_link} <span class="arrow" aria-hidden="true">→</span></a>}
+      {L.buttons?.fellowship_link && <a class="btn" href={href('/fellowship/')}>{L.buttons.fellowship_link} <span class="arrow" aria-hidden="true">→</span></a>}
     </div>
   </section>
 

@@ -44,6 +44,11 @@ fellowship:
 
 The button appears only when **both** are set. The button text is `buttons.apply` in `copy/shared-labels.yml`.
 
+**LinkedIn and Instagram**: paste the full profile URLs into `links.linkedin` and
+`links.instagram` in `site-settings.yml`. Their icons then appear in the header (and the
+mobile menu) and, with labels, in the footer. On the live site an icon stays hidden until
+its URL is filled in. In the local preview both always show so you can see the design.
+
 ---
 
 ## 2. Posting events and articles (for club officers, no coding needed)
@@ -66,7 +71,7 @@ event is featured.
 **Articles**: each gets its own page at `/publications/<file-name>/`. To include images,
 make a folder instead of a single file. Use **Add file → Upload files**, upload the images,
 and then create `content/articles/<name>/index.md` that refers to them as `./photo.jpg`.
-`## Heading` lines become the article's table of contents. Footnotes use `[^1]`.
+Articles use a minimal single-column, Substack-style layout. `## Heading` lines become section headings, `> text` becomes a quote, and footnotes use `[^1]`.
 Add `draft: true` to keep an article off the live site.
 
 **Editing or removing** a post: open the file and click the pencil (edit) or the
@@ -155,6 +160,6 @@ src/styles/           global.css (design system) and article.css
 scripts/              link/asset checker used by the deploy workflow
 ```
 
-Design notes: navy `#00264F` and red `#CC1220` are sampled from the logo, cream and charcoal
-come from the club flyers. Type is Archivo (display, labels) and Source Serif 4 (reading text),
-both self-hosted.
+Design notes: minimal layout on a warm off-white background. Navy `#00264F` and red `#CC1220`
+are sampled from the logo, and the thin circuit traces echo its linework. Type is Schibsted
+Grotesk (headings and text) with IBM Plex Mono for dates and small labels, both self-hosted.

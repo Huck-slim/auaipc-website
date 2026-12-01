@@ -21,30 +21,21 @@ nav:
 
 buttons:
   event_details: "[Event link button label]"       # default label for an event's registration/RSVP link
-  read_article: "[Read article link label]"
   all_events: "[All events link label]"
   all_publications: "[All publications link label]"
   fellowship_link: "[Fellowship link label]"
   apply: "[Apply button label]"
   back_to_publications: "[Back to publications link label]"
-  copy_citation: "[Copy citation button label]"
-  copied: "[Citation copied message]"
 
 events:
   date: "[Event date label]"
   time: "[Event time label]"
   location: "[Event location label]"
-  upcoming_badge: "[Upcoming event badge]"
 
 articles:
   by: "[Byline prefix, e.g. 'By']"
   and: "[Word joining two author names]"
-  published: "[Published date label]"
-  minutes_read: "[Reading time label — {minutes} is replaced with a number]"
-  contents: "[Table of contents heading]"
-  cite_heading: "[Citation box heading]"
-  previous: "[Previous article label]"
-  next: "[Next article label]"
+  minutes_read: "[Reading time label, e.g. {minutes} min read — {minutes} becomes a number]"
 
 fellowship:
   status_open: "[Applications open badge]"

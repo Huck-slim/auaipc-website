@@ -29,7 +29,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="act-h">
+  <section class="section" aria-labelledby="act-h">
     <div class="wrap">
       <SectionHead heading={d.activities_heading} id="act-h">
         {d.activities_intro && <p class="aside" set:html={mdInline(d.activities_intro)} />}

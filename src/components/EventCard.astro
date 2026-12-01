@@ -14,24 +14,23 @@ const range = e.end_date ? `${fmtDate(e.date, { month: 'short', day: 'numeric' }
 ---
 <article class:list={['event', { 'is-featured': featured }]}>
   <div class="datebox" aria-hidden="true">
-    <span class="m label">{fmtDate(e.date, { month: 'short' })}</span>
-    <span class="d">{fmtDate(e.date, { day: 'numeric' })}</span>
-    <span class="y label">{fmtDate(e.date, { year: 'numeric' })}</span>
+    <span class="d">{fmtDate(e.date, { month: 'short', day: 'numeric' })}</span>
+    <span class="y">{fmtDate(e.date, { weekday: 'short' })} · {fmtDate(e.date, { year: 'numeric' })}</span>
   </div>
   <div>
     {e.sample && <span class="sample-flag label">Sample — preview only</span>}
     <H>{e.title}</H>
     <ul class="meta">
-      <li><span class="k label">{L.events?.date}</span>{range}</li>
-      {e.time && <li><span class="k label">{L.events?.time}</span>{e.time}</li>}
-      {e.location && <li><span class="k label">{L.events?.location}</span>{e.location}</li>}
+      <li><span class="k">{L.events?.date}</span>{range}</li>
+      {e.time && <li><span class="k">{L.events?.time}</span>{e.time}</li>}
+      {e.location && <li><span class="k">{L.events?.location}</span>{e.location}</li>}
     </ul>
     {e.summary && <p class="summary">{e.summary}</p>}
     {hasBody && <div class="details prose"><Content /></div>}
   </div>
   {e.link && (e.link_label || L.buttons?.event_details) && (
     <div class="cta">
-      <a class:list={['btn', { 'btn--red': featured }]} href={e.link} rel="noopener" target={/^https?:/.test(e.link) ? '_blank' : undefined}>
+      <a class:list={['btn', { 'btn--ghost': !featured }]} href={e.link} rel="noopener" target={/^https?:/.test(e.link) ? '_blank' : undefined}>
         {e.link_label || L.buttons.event_details} <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>

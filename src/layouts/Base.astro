@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Traces from '../components/Traces.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import { getLabels, getSettings, href, isActive } from '../lib/site';
 
 interface Props { title: string; description?: string; image?: string; type?: 'website' | 'article' }
@@ -15,10 +17,13 @@ const nav = [
   { to: '/fellowship/', label: L.nav?.fellowship },
   { to: '/publications/', label: L.nav?.publications },
 ].filter((n) => n.label);
+/* Social links: shown on the live site only once a URL is set in site-settings.yml.
+   In the local preview they always show (linking to "#") so the design is visible. */
+const social = (['linkedin', 'instagram'] as const)
+  .map((name) => ({ name, url: S.links[name] || (import.meta.env.DEV ? '#' : ''), label: L.footer?.[name] || name }))
+  .filter((x) => x.url);
 const connect = [
   { url: S.links.email ? `mailto:${S.links.email}` : '', label: L.footer?.email },
-  { url: S.links.instagram, label: L.footer?.instagram },
-  { url: S.links.linkedin, label: L.footer?.linkedin },
   { url: S.links.interest_form, label: L.footer?.interest_form },
   { url: S.links.engage, label: L.footer?.engage },
 ].filter((c) => c.url && c.label);
@@ -53,26 +58,32 @@ const ogImage = new URL(image ?? href('/og-image.png'), Astro.site);
     <header class="site-header">
       <div class="wrap bar">
         <a class="brand" href={href('/')} aria-label={L.site_name}>
-          <Logo size={52} eager />
+          <Logo size={44} eager />
           <span class="brand-name" aria-hidden="true"><span class="full">{L.site_name}</span><span class="short">{L.site_name_short || L.site_name}</span></span>
         </a>
-        <button class="menu-toggle label" type="button" aria-expanded="false" aria-controls="site-nav"
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
           data-open={L.nav?.menu_button} data-close={L.nav?.close_menu_button}>
           <span class="bars" aria-hidden="true"><span></span></span><span class="txt">{L.nav?.menu_button}</span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Main">
           <ul class="nav-list">
             {nav.map((n) => (
-              <li><a class="label" href={href(n.to)} aria-current={isActive(path, n.to) ? 'page' : undefined}>{n.label}</a></li>
+              <li><a href={href(n.to)} aria-current={isActive(path, n.to) ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
+          {social.length > 0 && (
+            <ul class="social">
+              {social.map((x) => <li><a href={x.url} rel="noopener" target="_blank" aria-label={x.label} title={x.label}><SocialIcon name={x.name} /><span class="social-label">{x.label}</span></a></li>)}
+            </ul>
+          )}
         </nav>
       </div>
     </header>
 
     <main id="main"><slot /></main>
 
-    <footer class="site-footer on-dark">
+    <footer class="site-footer">
+      <Traces seed={9} density={10} />
       <div class="wrap">
         <div class="about">
           <a class="brand" href={href('/')}>
@@ -85,10 +96,13 @@ const ogImage = new URL(image ?? href('/og-image.png'), Astro.site);
           {L.footer?.explore_heading && <h2 class="label">{L.footer.explore_heading}</h2>}
           <ul>{nav.map((n) => <li><a href={href(n.to)}>{n.label}</a></li>)}</ul>
         </div>
-        {connect.length > 0 && (
+        {(connect.length > 0 || social.length > 0) && (
           <div>
             {L.footer?.connect_heading && <h2 class="label">{L.footer.connect_heading}</h2>}
-            <ul>{connect.map((c) => <li><a href={c.url} rel="noopener">{c.label}</a></li>)}</ul>
+            <ul>
+              {social.map((x) => <li><a class="with-icon" href={x.url} rel="noopener" target="_blank"><SocialIcon name={x.name} />{x.label}</a></li>)}
+              {connect.map((c) => <li><a href={c.url} rel="noopener">{c.label}</a></li>)}
+            </ul>
           </div>
         )}
         {L.footer?.fine_print && <p class="fine">{L.footer.fine_print}</p>}
@@ -109,6 +123,10 @@ const ogImage = new URL(image ?? href('/og-image.png'), Astro.site);
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
         matchMedia('(min-width: 861px)').addEventListener('change', () => set(false));
       }
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header?.classList.toggle('scrolled', scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     </script>
   </body>
 </html>

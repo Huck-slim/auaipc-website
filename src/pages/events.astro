@@ -27,7 +27,7 @@ const byYear = Map.groupBy(past, (e) => e.data.date.getUTCFullYear());
   </section>
 
   {past.length > 0 && (
-    <section class="section section--tint" aria-labelledby="past-h">
+    <section class="section" aria-labelledby="past-h">
       <div class="wrap">
         <SectionHead heading={d.past_heading} id="past-h" />
         {[...byYear].map(([year, list]) => (

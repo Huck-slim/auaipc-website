@@ -7,8 +7,8 @@
 
 links:
   email: ""            # e.g. "aipolicy@american.edu"  (shown as a mailto link)
-  instagram: ""        # full URL, e.g. "https://www.instagram.com/..."
-  linkedin: ""         # full URL
+  instagram: ""        # full URL, e.g. "https://www.instagram.com/yourhandle/"  (icon in header + footer)
+  linkedin: ""         # full URL, e.g. "https://www.linkedin.com/company/yourpage/"  (icon in header + footer)
   interest_form: ""    # "Join / express interest" form URL
   engage: ""           # AU Engage page URL
 
