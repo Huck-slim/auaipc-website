@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Traces from '../components/Traces.astro';
+import Logo from '../components/Logo.astro';
 import SectionHead from '../components/SectionHead.astro';
 import EventCard from '../components/EventCard.astro';
 import PubRow from '../components/PubRow.astro';
@@ -20,8 +21,9 @@ const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?
 ---
 <Base title={d.page_title} description={d.page_description}>
   <section class="hero">
-    <Traces seed={5} density={18} />
+    <Traces seed={5} density={18} tone="dark" />
     <div class="wrap">
+      <Logo class="seal" size={352} eager />
       <div class="copy">
         {d.eyebrow && <p class="eyebrow label">{d.eyebrow}</p>}
         {d.headline && <h1 class="display">{d.headline}</h1>}
@@ -29,7 +31,7 @@ const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?
         {btns.length > 0 && (
           <div class="actions">
             {btns.map((b, i) => (
-              <a class:list={['btn', i === 0 ? '' : 'btn--ghost']} href={href(b.link)}>{b.label} <span class="arrow" aria-hidden="true">→</span></a>
+              <a class:list={['btn', i === 0 ? 'btn--red' : 'btn--ghost']} href={href(b.link)}>{b.label} <span class="arrow" aria-hidden="true">→</span></a>
             ))}
           </div>
         )}

@@ -1,7 +1,8 @@
 ---
 /* Decorative circuit traces that echo the logo's linework. Purely visual. */
-interface Props { seed?: number; class?: string; density?: number }
-const { seed = 3, class: cls = 'traces', density = 14 } = Astro.props;
+interface Props { seed?: number; class?: string; density?: number; tone?: 'light' | 'dark' }
+const { seed = 3, class: cls = 'traces', density = 14, tone = 'light' } = Astro.props;
+const ink = tone === 'dark' ? { a: '#cc1220', ao: 0.85, b: '#f2eee3', bo: 0.22 } : { a: '#cc1220', ao: 0.55, b: '#00264f', bo: 0.28 };
 let s = seed * 9973;
 const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const W = 900, H = 600;
@@ -21,7 +22,7 @@ const paths = Array.from({ length: density }, (_, i) => {
 ---
 <svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
   {paths.map((p) => (
-    <g stroke={p.red ? '#cc1220' : '#00264f'} stroke-opacity={p.red ? 0.55 : 0.28} fill="none" stroke-width="1.5">
+    <g stroke={p.red ? ink.a : ink.b} stroke-opacity={p.red ? ink.ao : ink.bo} fill="none" stroke-width="1.5">
       <path d={p.d} />
       <circle cx={p.end[0]} cy={p.end[1]} r="5" fill="var(--bg)" />
     </g>

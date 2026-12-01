@@ -5,9 +5,9 @@
 #  Replace each "[...]" placeholder with your own wording. Keep the quotes.
 # ─────────────────────────────────────────────────────────────
 
-site_name: "[Club name]"
-site_name_short: "[Short club name]"      # used in the header on small phones
-logo_alt: "[Logo description for screen readers]"
+site_name: "American University AI Policy Collective"
+site_name_short: "AU AI Policy Collective"      # used in the header on small phones
+logo_alt: "American University AI Policy Collective logo"
 
 nav:
   home: "[Home nav label]"
@@ -54,4 +54,4 @@ footer:
   linkedin: "[LinkedIn link label]"
   interest_form: "[Interest form link label]"
   engage: "[AU Engage link label]"
-  fine_print: "[Footer fine print]"
+  fine_print: "© {year} American University AI Policy Collective"   # {year} becomes the current year

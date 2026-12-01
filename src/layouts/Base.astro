@@ -105,7 +105,7 @@ const ogImage = new URL(image ?? href('/og-image.png'), Astro.site);
             </ul>
           </div>
         )}
-        {L.footer?.fine_print && <p class="fine">{L.footer.fine_print}</p>}
+        {L.footer?.fine_print && <p class="fine">{String(L.footer.fine_print).replaceAll("{year}", String(new Date().getFullYear()))}</p>}
       </div>
     </footer>
 
