@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PubRow from '../../components/PubRow.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import { getPage, getArticles } from '../../lib/content';
+
+const page = await getPage('publications');
+const d = page.data as Record<string, any>;
+const { Content } = await render(page);
+const articles = await getArticles();
+---
+<Base title={d.page_title} description={d.page_description}>
+  <header class="page-head wrap">
+    {d.eyebrow && <p class="eyebrow label">{d.eyebrow}</p>}
+    {d.headline && <h1 class="display">{d.headline}</h1>}
+    {page.body?.trim() && <div class="intro prose prose-lede"><Content /></div>}
+  </header>
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      {articles.length ? <ul class="pub-list">{articles.map((a) => <PubRow article={a} />)}</ul> : <ComingSoon />}
+    </div>
+  </section>
+</Base>

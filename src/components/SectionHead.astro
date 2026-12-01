@@ -1,0 +1,11 @@
+---
+/* Renders nothing when the heading is blank. */
+interface Props { heading?: string; id?: string }
+const { heading, id } = Astro.props;
+---
+{(heading || Astro.slots.has('default')) && (
+  <div class="section-head">
+    {heading && <h2 class="display" id={id}>{heading}</h2>}
+    <slot />
+  </div>
+)}

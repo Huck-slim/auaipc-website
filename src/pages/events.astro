@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import EventCard from '../components/EventCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import { getPage, getEvents, fmtDate } from '../lib/content';
+
+const page = await getPage('events');
+const d = page.data as Record<string, any>;
+const { Content } = await render(page);
+const { upcoming, past, featured } = await getEvents();
+const byYear = Map.groupBy(past, (e) => e.data.date.getUTCFullYear());
+---
+<Base title={d.page_title} description={d.page_description}>
+  <header class="page-head wrap">
+    {d.eyebrow && <p class="eyebrow label">{d.eyebrow}</p>}
+    {d.headline && <h1 class="display">{d.headline}</h1>}
+    {page.body?.trim() && <div class="intro prose prose-lede"><Content /></div>}
+  </header>
+
+  <section class="section" aria-labelledby="up-h">
+    <div class="wrap">
+      <SectionHead heading={d.upcoming_heading} id="up-h" />
+      {upcoming.length ? upcoming.map((e) => <EventCard event={e} featured={e.id === featured?.id} />) : <ComingSoon />}
+    </div>
+  </section>
+
+  {past.length > 0 && (
+    <section class="section section--tint" aria-labelledby="past-h">
+      <div class="wrap">
+        <SectionHead heading={d.past_heading} id="past-h" />
+        {[...byYear].map(([year, list]) => (
+          <div class="archive-year">
+            <h3>{year}</h3>
+            <ul class="archive-list">
+              {list.map((e) => (
+                <li>
+                  <time class="when label" datetime={e.data.date.toISOString().slice(0, 10)}>{fmtDate(e.data.date, { month: 'short', day: 'numeric' })}</time>
+                  <div>
+                    {e.data.sample && <span class="sample-flag label">Sample — preview only</span>}
+                    <h4>{e.data.title}</h4>
+                    {e.data.summary && <p>{e.data.summary}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>

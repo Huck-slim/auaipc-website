@@ -1,0 +1,32 @@
+---
+/* Decorative circuit traces that echo the logo's linework. Purely visual. */
+interface Props { tone?: 'dark' | 'navy'; seed?: number; class?: string }
+const { tone = 'dark', seed = 3, class: cls = 'traces' } = Astro.props;
+let s = seed * 9973;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const W = 1440, H = 640;
+const colors = tone === 'dark' ? ['#cc1220', '#3a4a66', '#f2eee3'] : ['#cc1220', '#3f6198', '#f2eee3'];
+const paths = Array.from({ length: 16 }, (_, i) => {
+  // Traces run in from the right edge, step vertically, then terminate in a node.
+  const fromRight = i % 3 !== 0;
+  let x = fromRight ? W + 10 : rnd() * W;
+  let y = fromRight ? 40 + rnd() * (H - 80) : (i % 2 ? -10 : H + 10);
+  const pts = [[x, y]];
+  const segs = 2 + Math.floor(rnd() * 2);
+  for (let k = 0; k < segs; k++) {
+    if (k % 2 === 0) x = fromRight ? x - (120 + rnd() * 360) : x + (rnd() - 0.5) * 300;
+    else y = Math.max(30, Math.min(H - 30, y + (rnd() - 0.5) * 220));
+    pts.push([x, y]);
+  }
+  const d = pts.map((p, j) => `${j ? 'L' : 'M'}${p[0].toFixed(0)} ${p[1].toFixed(0)}`).join(' ');
+  return { d, end: pts.at(-1)!, color: colors[i % 3 === 0 ? 0 : i % 3], op: i % 3 === 0 ? 0.9 : 0.5 };
+});
+---
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {paths.map((p) => (
+    <g stroke={p.color} opacity={p.op} fill="none" stroke-width="2.5">
+      <path d={p.d} />
+      <circle cx={p.end[0]} cy={p.end[1]} r="7" fill="var(--trace-bg, #1d1e21)" />
+    </g>
+  ))}
+</svg>

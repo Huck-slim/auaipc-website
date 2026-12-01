@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { getLabels } from '../lib/site';
+interface Props { size?: number; class?: string; eager?: boolean }
+const { size = 64, class: cls = '', eager = false } = Astro.props;
+const labels = getLabels();
+// Render at 2x (and 3x) for sharp edges on high-density phone screens.
+const widths = [size, size * 2, size * 3].map((w) => Math.min(887, Math.round(w)));
+---
+<span class:list={['logo-badge', cls]}>
+  <Image src={logo} alt={labels.logo_alt ?? ''} width={size} height={size} widths={widths} sizes={`${size}px`}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+</span>

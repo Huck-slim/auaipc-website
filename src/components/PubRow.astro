@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate, joinNames } from '../lib/content';
+import { getLabels, href } from '../lib/site';
+interface Props { article: CollectionEntry<'articles'> }
+const { article } = Astro.props;
+const L = getLabels();
+const a = article.data;
+---
+<li class="pub">
+  <time class="when label" datetime={a.date.toISOString().slice(0, 10)}>{fmtDate(a.date, { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+  <div>
+    {a.sample && <span class="sample-flag label">Sample — preview only</span>}
+    {a.topic && <span class="topic label">{a.topic}</span>}
+    <h3><a href={href(`/publications/${article.id}/`)}>{a.title}</a></h3>
+    <p class="authors">{L.articles?.by} {joinNames(a.authors, L.articles?.and ?? '&')}</p>
+    {a.summary && <p class="summary">{a.summary}</p>}
+  </div>
+  <span class="go" aria-hidden="true">→</span>
+</li>

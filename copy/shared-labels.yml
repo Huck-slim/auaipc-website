@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────
+#  SHARED LABELS & MESSAGES
+#  Words that appear on more than one page: site name, navigation,
+#  buttons, footer, and "nothing here yet" messages.
+#  Replace each "[...]" placeholder with your own wording. Keep the quotes.
+# ─────────────────────────────────────────────────────────────
+
+site_name: "[Club name]"
+site_name_short: "[Short club name]"      # used in the header on small phones
+logo_alt: "[Logo description for screen readers]"
+
+nav:
+  home: "[Home nav label]"
+  about: "[About nav label]"
+  events: "[Events nav label]"
+  fellowship: "[Fellowship nav label]"
+  publications: "[Publications nav label]"
+  menu_button: "[Menu button label]"
+  close_menu_button: "[Close menu button label]"
+  skip_to_content: "[Skip to content link]"
+
+buttons:
+  event_details: "[Event link button label]"       # default label for an event's registration/RSVP link
+  read_article: "[Read article link label]"
+  all_events: "[All events link label]"
+  all_publications: "[All publications link label]"
+  fellowship_link: "[Fellowship link label]"
+  apply: "[Apply button label]"
+  back_to_publications: "[Back to publications link label]"
+  copy_citation: "[Copy citation button label]"
+  copied: "[Citation copied message]"
+
+events:
+  date: "[Event date label]"
+  time: "[Event time label]"
+  location: "[Event location label]"
+  upcoming_badge: "[Upcoming event badge]"
+
+articles:
+  by: "[Byline prefix, e.g. 'By']"
+  and: "[Word joining two author names]"
+  published: "[Published date label]"
+  minutes_read: "[Reading time label — {minutes} is replaced with a number]"
+  contents: "[Table of contents heading]"
+  cite_heading: "[Citation box heading]"
+  previous: "[Previous article label]"
+  next: "[Next article label]"
+
+fellowship:
+  status_open: "[Applications open badge]"
+  status_closed: "[Applications closed badge]"
+
+# Shown in place of ANY section that has nothing in it yet (no events,
+# no publications, no leaders listed, etc.). Empty sections are hidden.
+coming_soon: "Coming Soon ;)"
+
+footer:
+  blurb: "[Footer blurb]"
+  explore_heading: "[Footer navigation heading]"
+  connect_heading: "[Footer contact heading]"
+  email: "[Email link label]"
+  instagram: "[Instagram link label]"
+  linkedin: "[LinkedIn link label]"
+  interest_form: "[Interest form link label]"
+  engage: "[AU Engage link label]"
+  fine_print: "[Footer fine print]"

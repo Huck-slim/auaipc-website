@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { fmtDate } from '../lib/content';
+import { getLabels } from '../lib/site';
+interface Props { event: CollectionEntry<'events'>; featured?: boolean; showDetails?: boolean; headingLevel?: 'h3' | 'h2' }
+const { event, featured = false, showDetails = true, headingLevel = 'h3' } = Astro.props;
+const L = getLabels();
+const e = event.data;
+const { Content } = await render(event);
+const hasBody = showDetails && Boolean(event.body?.trim());
+const H = headingLevel;
+const range = e.end_date ? `${fmtDate(e.date, { month: 'short', day: 'numeric' })} – ${fmtDate(e.end_date, { month: 'short', day: 'numeric', year: 'numeric' })}` : fmtDate(e.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+---
+<article class:list={['event', { 'is-featured': featured }]}>
+  <div class="datebox" aria-hidden="true">
+    <span class="m label">{fmtDate(e.date, { month: 'short' })}</span>
+    <span class="d">{fmtDate(e.date, { day: 'numeric' })}</span>
+    <span class="y label">{fmtDate(e.date, { year: 'numeric' })}</span>
+  </div>
+  <div>
+    {e.sample && <span class="sample-flag label">Sample — preview only</span>}
+    <H>{e.title}</H>
+    <ul class="meta">
+      <li><span class="k label">{L.events?.date}</span>{range}</li>
+      {e.time && <li><span class="k label">{L.events?.time}</span>{e.time}</li>}
+      {e.location && <li><span class="k label">{L.events?.location}</span>{e.location}</li>}
+    </ul>
+    {e.summary && <p class="summary">{e.summary}</p>}
+    {hasBody && <div class="details prose"><Content /></div>}
+  </div>
+  {e.link && (e.link_label || L.buttons?.event_details) && (
+    <div class="cta">
+      <a class:list={['btn', { 'btn--red': featured }]} href={e.link} rel="noopener" target={/^https?:/.test(e.link) ? '_blank' : undefined}>
+        {e.link_label || L.buttons.event_details} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  )}
+</article>

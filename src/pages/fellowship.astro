@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import { getPage } from '../lib/content';
+import { getLabels, getSettings, showApplyButton } from '../lib/site';
+import { md, mdInline } from '../lib/md';
+
+const page = await getPage('fellowship');
+const d = page.data as Record<string, any>;
+const { Content } = await render(page);
+const L = getLabels();
+const S = getSettings();
+const canApply = showApplyButton(S) && Boolean(L.buttons?.apply);
+const open = S.fellowship.applications_open;
+const format = (page.data.format_items ?? []).filter((f) => f.title || f.text);
+const timeline = (page.data.timeline ?? []).filter((t) => t.when || t.what);
+const applyText = open ? d.apply_text_open : d.apply_text_closed;
+const statusLabel = open ? L.fellowship?.status_open : L.fellowship?.status_closed;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base title={d.page_title} description={d.page_description}>
+  <header class="page-head wrap">
+    {d.eyebrow && <p class="eyebrow label">{d.eyebrow}</p>}
+    {d.headline && <h1 class="display">{d.headline}</h1>}
+    {d.subheadline && <p class="sub prose-lede">{d.subheadline}</p>}
+    {statusLabel && <span class:list={['status label', { open }]}>{statusLabel}</span>}
+  </header>
+
+  <section class="section" aria-labelledby="ov-h">
+    <div class="wrap two-col">
+      <SectionHead heading={d.overview_heading} id="ov-h" />
+      {page.body?.trim() ? <div class="prose prose-lede"><Content /></div> : <ComingSoon />}
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="fmt-h">
+    <div class="wrap">
+      <SectionHead heading={d.format_heading} id="fmt-h" />
+      {format.length ? (
+        <div class="grid">
+          {format.map((f, i) => (
+            <div class="tile"><span class="n label">{pad(i)}</span>{f.title && <h3>{f.title}</h3>}{f.text && <p set:html={mdInline(f.text)} />}</div>
+          ))}
+        </div>
+      ) : <ComingSoon />}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col" style="row-gap: 3.5rem">
+      <div>
+        <SectionHead heading={d.eligibility_heading} />
+        {d.eligibility?.trim() ? <div class="prose" set:html={md(d.eligibility)} /> : <ComingSoon />}
+      </div>
+      <div>
+        <SectionHead heading={d.timeline_heading} />
+        {timeline.length ? (
+          <ol class="timeline">
+            {timeline.map((t) => <li>{t.when && <span class="when label">{t.when}</span>}{t.what && <span class="what">{t.what}</span>}</li>)}
+          </ol>
+        ) : <ComingSoon />}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="apply-box on-dark">
+        <div>
+          {d.apply_heading && <h2 class="display">{d.apply_heading}</h2>}
+          {applyText ? <p set:html={mdInline(applyText)} /> : !canApply && <ComingSoon />}
+        </div>
+        {canApply && (
+          <a class="btn btn--red" href={S.fellowship.application_url} rel="noopener" target="_blank">{L.buttons.apply} <span class="arrow" aria-hidden="true">→</span></a>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

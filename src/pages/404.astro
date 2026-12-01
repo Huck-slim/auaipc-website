@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../lib/content';
+import { href } from '../lib/site';
+const page = await getPage('not-found');
+const d = page.data as Record<string, any>;
+const { Content } = await render(page);
+---
+<Base title={d.page_title} description={d.page_description}>
+  <header class="page-head wrap" style="min-height: 50vh">
+    {d.headline && <h1 class="display">{d.headline}</h1>}
+    <div class="intro prose prose-lede"><Content /></div>
+    {d.button_label && <p style="margin-top:2rem"><a class="btn" href={href('/')}>{d.button_label}</a></p>}
+  </header>
+</Base>

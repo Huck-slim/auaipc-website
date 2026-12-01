@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import { getPage } from '../lib/content';
+import { mdInline } from '../lib/md';
+
+const page = await getPage('about');
+const d = page.data as Record<string, any>;
+const { Content } = await render(page);
+const hasMission = Boolean(page.body?.trim());
+const activities = (page.data.activities ?? []).filter((a) => a.title || a.text);
+const leaders = (page.data.leaders ?? []).filter((p) => p.name);
+const initials = (n: string) => n.replace(/[^\p{L}\s-]/gu, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base title={d.page_title} description={d.page_description}>
+  <header class="page-head wrap">
+    {d.eyebrow && <p class="eyebrow label">{d.eyebrow}</p>}
+    {d.headline && <h1 class="display">{d.headline}</h1>}
+  </header>
+
+  <section class="section" aria-labelledby="mission-h">
+    <div class="wrap two-col">
+      <SectionHead heading={d.mission_heading} id="mission-h" />
+      {hasMission ? <div class="prose prose-lede"><Content /></div> : <ComingSoon />}
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="act-h">
+    <div class="wrap">
+      <SectionHead heading={d.activities_heading} id="act-h">
+        {d.activities_intro && <p class="aside" set:html={mdInline(d.activities_intro)} />}
+      </SectionHead>
+      {activities.length ? (
+        <div class="grid">
+          {activities.map((a, i) => (
+            <div class="tile">
+              <span class="n label">{pad(i)}</span>
+              {a.title && <h3>{a.title}</h3>}
+              {a.text && <p set:html={mdInline(a.text)} />}
+            </div>
+          ))}
+        </div>
+      ) : <ComingSoon />}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lead-h">
+    <div class="wrap">
+      <SectionHead heading={d.leadership_heading} id="lead-h">
+        {d.leadership_intro && <p class="aside" set:html={mdInline(d.leadership_intro)} />}
+      </SectionHead>
+      {leaders.length ? (
+        <ul class="people">
+          {leaders.map((p) => (
+            <li class="person">
+              <div class="portrait">
+                {p.photo ? <Image src={p.photo} alt="" width={272} height={272} /> : <span class="initials" aria-hidden="true">{initials(p.name)}</span>}
+              </div>
+              <h3>{p.link ? <a href={p.link} rel="noopener">{p.name}</a> : p.name}</h3>
+              {p.role && <span class="role label">{p.role}</span>}
+              {p.bio && <p set:html={mdInline(p.bio)} />}
+            </li>
+          ))}
+        </ul>
+      ) : <ComingSoon />}
+    </div>
+  </section>
+</Base>

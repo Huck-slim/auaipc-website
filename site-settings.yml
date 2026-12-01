@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────────────────────
+#  SITE SETTINGS
+#  Links and fellowship application settings live here.
+#  Edit on GitHub: click the pencil icon, change a value, "Commit changes".
+#  Leave a link as "" (empty quotes) to hide it from the site.
+# ─────────────────────────────────────────────────────────────
+
+links:
+  email: ""            # e.g. "aipolicy@american.edu"  (shown as a mailto link)
+  instagram: ""        # full URL, e.g. "https://www.instagram.com/..."
+  linkedin: ""         # full URL
+  interest_form: ""    # "Join / express interest" form URL
+  engage: ""           # AU Engage page URL
+
+fellowship:
+  # The Apply button appears ONLY when applications_open is true
+  # AND application_url is filled in.
+  applications_open: false
+  application_url: ""

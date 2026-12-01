@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { getLabels, getSettings, href, isActive } from '../lib/site';
+
+interface Props { title: string; description?: string; image?: string; type?: 'website' | 'article' }
+const { title, description = '', image, type = 'website' } = Astro.props;
+const L = getLabels();
+const S = getSettings();
+const path = Astro.url.pathname;
+const nav = [
+  { to: '/', label: L.nav?.home },
+  { to: '/about/', label: L.nav?.about },
+  { to: '/events/', label: L.nav?.events },
+  { to: '/fellowship/', label: L.nav?.fellowship },
+  { to: '/publications/', label: L.nav?.publications },
+].filter((n) => n.label);
+const connect = [
+  { url: S.links.email ? `mailto:${S.links.email}` : '', label: L.footer?.email },
+  { url: S.links.instagram, label: L.footer?.instagram },
+  { url: S.links.linkedin, label: L.footer?.linkedin },
+  { url: S.links.interest_form, label: L.footer?.interest_form },
+  { url: S.links.engage, label: L.footer?.engage },
+].filter((c) => c.url && c.label);
+const fullTitle = title && L.site_name && title !== L.site_name ? `${title} · ${L.site_name}` : title || L.site_name;
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL(image ?? href('/og-image.png'), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="32x32" href={href('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={href('/favicon-180.png')} />
+    <meta name="theme-color" content="#00264f" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title || L.site_name} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:site_name" content={L.site_name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip label" href="#main">{L.nav?.skip_to_content}</a>
+    <div class="split-rule" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href={href('/')} aria-label={L.site_name}>
+          <Logo size={52} eager />
+          <span class="brand-name" aria-hidden="true"><span class="full">{L.site_name}</span><span class="short">{L.site_name_short || L.site_name}</span></span>
+        </a>
+        <button class="menu-toggle label" type="button" aria-expanded="false" aria-controls="site-nav"
+          data-open={L.nav?.menu_button} data-close={L.nav?.close_menu_button}>
+          <span class="bars" aria-hidden="true"><span></span></span><span class="txt">{L.nav?.menu_button}</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            {nav.map((n) => (
+              <li><a class="label" href={href(n.to)} aria-current={isActive(path, n.to) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer on-dark">
+      <div class="wrap">
+        <div class="about">
+          <a class="brand" href={href('/')}>
+            <Logo size={64} />
+            <span class="brand-name">{L.site_name}</span>
+          </a>
+          {L.footer?.blurb && <p class="blurb">{L.footer.blurb}</p>}
+        </div>
+        <div>
+          {L.footer?.explore_heading && <h2 class="label">{L.footer.explore_heading}</h2>}
+          <ul>{nav.map((n) => <li><a href={href(n.to)}>{n.label}</a></li>)}</ul>
+        </div>
+        {connect.length > 0 && (
+          <div>
+            {L.footer?.connect_heading && <h2 class="label">{L.footer.connect_heading}</h2>}
+            <ul>{connect.map((c) => <li><a href={c.url} rel="noopener">{c.label}</a></li>)}</ul>
+          </div>
+        )}
+        {L.footer?.fine_print && <p class="fine">{L.footer.fine_print}</p>}
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      if (btn && nav) {
+        const txt = btn.querySelector('.txt');
+        const set = (open: boolean) => {
+          btn.setAttribute('aria-expanded', String(open));
+          nav.classList.toggle('open', open);
+          if (txt) txt.textContent = (open ? btn.dataset.close : btn.dataset.open) || '';
+        };
+        btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+        matchMedia('(min-width: 861px)').addEventListener('change', () => set(false));
+      }
+    </script>
+  </body>
+</html>
