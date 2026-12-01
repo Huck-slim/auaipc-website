@@ -50,8 +50,8 @@ footer:
   explore_heading: "[Footer navigation heading]"
   connect_heading: "[Footer contact heading]"
   email: "[Email link label]"
-  instagram: "[Instagram link label]"
-  linkedin: "[LinkedIn link label]"
+  instagram: "Instagram"
+  linkedin: "LinkedIn"
   interest_form: "[Interest form link label]"
   engage: "[AU Engage link label]"
   fine_print: "© {year} American University AI Policy Collective"   # {year} becomes the current year
