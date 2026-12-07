@@ -6,10 +6,10 @@
 # ─────────────────────────────────────────────────────────────
 
 links:
-  email: ""            # e.g. "aipolicy@american.edu"  (shown as a mailto link)
+  email: "americanutechpolicy@gmail.com"   # shown as an "Email us" link (header icon + footer)
   instagram: "https://www.instagram.com/americanaipolicy/"        # full URL, e.g. "https://www.instagram.com/yourhandle/"  (icon in header + footer)
   linkedin: "https://www.linkedin.com/company/au-ai-policy-collective/"         # full URL, e.g. "https://www.linkedin.com/company/yourpage/"  (icon in header + footer)
-  interest_form: ""    # "Join / express interest" form URL
+  interest_form: "https://docs.google.com/forms/d/e/1FAIpQLSdZoYJv5BKRk0y4c-gaVEKaACT50AUnCyqnOGQac8xDVzXfAg/viewform"   # interest form (home page button + footer)
   engage: ""           # AU Engage page URL
 
 fellowship:

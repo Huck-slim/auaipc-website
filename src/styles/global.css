@@ -58,7 +58,7 @@ a:hover { color: var(--red); text-decoration-color: currentColor; }
 .label { font-family: var(--mono); font-weight: 400; font-size: 0.75rem; letter-spacing: 0.02em; line-height: 1.4; text-transform: uppercase; }
 .prose-lede { font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem); line-height: 1.55; letter-spacing: -0.01em; }
 .prose > * + * { margin-top: 1em; }
-.prose p { margin: 0; }
+:where(.prose p) { margin: 0; }
 .prose ul, .prose ol { padding-left: 1.2em; margin-block: 0; }
 .prose li + li { margin-top: 0.35em; }
 .prose li::marker { color: var(--red); }
@@ -162,6 +162,7 @@ a:hover { color: var(--red); text-decoration-color: currentColor; }
 .hero .copy { text-align: right; }
 .hero .eyebrow { color: #b9b6ad; margin: 0 0 1.25rem; }
 .hero h1 { margin: 0; font-size: clamp(2.7rem, 1rem + 6.2vw, 6.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.92; color: #f2eee3; }
+.hero h1.long { font-size: clamp(2rem, 0.9rem + 2.9vw, 3.6rem); line-height: 0.98; text-wrap: balance; }
 .hero .sub { margin: 1.6rem 0 0 auto; max-width: 32rem; color: #b9b6ad; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem); line-height: 1.5; }
 .hero .actions { display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap; margin-top: 2.25rem; }
 .hero .btn--ghost { color: #f2eee3; border-color: rgb(242 238 227 / 0.45); }

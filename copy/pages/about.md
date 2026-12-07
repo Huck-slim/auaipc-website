@@ -2,46 +2,47 @@
 # ─────────────────────────────────────────────────────────────
 #  ABOUT PAGE COPY
 #  The mission statement is the text BELOW the second "---" line.
-#  Add or remove activities and leaders by copying a "- title:" or
-#  "- name:" block. Indentation (spaces) matters.
+#  Add or remove activities and e-board members by copying a
+#  "- title:" or "- name:" block. Indentation (spaces) matters.
 # ─────────────────────────────────────────────────────────────
-page_title: "[About page browser-tab title]"
-page_description: "[About page description]"
+page_title: "About"
+page_description: "The AI Policy Collective gives American University students a place to engage with AI and emerging technology policy."
 
-eyebrow: "[About eyebrow]"
-headline: "[About headline]"
+eyebrow: "About"
+headline: "Bringing AU into the tech policy conversation"
 
-mission_heading: "[Mission heading]"
+mission_heading: "Our mission"
 
-activities_heading: "[Activities heading]"
-activities_intro: "[Activities introduction]"
+activities_heading: "What we do"
+activities_intro: "Everything we offer is free and open to all AU students."
 activities:
-  - title: "[Activity 1 title]"
-    text: "[Activity 1 description]"
-  - title: "[Activity 2 title]"
-    text: "[Activity 2 description]"
-  - title: "[Activity 3 title]"
-    text: "[Activity 3 description]"
-  - title: "[Activity 4 title]"
-    text: "[Activity 4 description]"
+  - title: "Speaker events"
+    text: "We bring professionals from the tech and policy worlds to campus for talks and panels. Members can submit questions ahead of time."
+  - title: "Discussions"
+    text: "Every other week, we meet to talk through the latest developments in tech policy, in America and worldwide."
+  - title: "Student publishing"
+    text: "We publish student analysis on our website and Substack, and help members place their work with outside policy publications."
+  - title: "Careers and networking"
+    text: "Members get our running list of DC tech policy events, conferences, and internships, along with a biweekly newsletter. We also help members attend select conferences and career events."
 
-leadership_heading: "[Leadership heading]"
-leadership_intro: "[Leadership introduction]"
+leadership_heading: "Executive board"
+leadership_intro: ""
 leaders:
-  # photo is optional: upload an image to the "copy/pages/leaders" folder
-  # and write e.g.  photo: "./leaders/jane-doe.jpg"
-  - name: "[Officer 1 name]"
-    role: "[Officer 1 role]"
-    bio: "[Officer 1 short bio]"
-  - name: "[Officer 2 name]"
-    role: "[Officer 2 role]"
-    bio: "[Officer 2 short bio]"
-  - name: "[Officer 3 name]"
-    role: "[Officer 3 role]"
-    bio: "[Officer 3 short bio]"
-  - name: "[Officer 4 name]"
-    role: "[Officer 4 role]"
-    bio: "[Officer 4 short bio]"
+  # link (optional): LinkedIn or personal page; the name becomes a link.
+  # photo (optional): upload to copy/pages/leaders/ and write e.g.  photo: "./leaders/silas-james.jpg"
+  - name: "Silas James"
+    role: "President"
+    link: "https://www.linkedin.com/in/silas-james/"
+  - name: "Owain Squance"
+    role: "Vice President"
+    link: "https://www.linkedin.com/in/owain-squance-profile/"
+  - name: "Alejandro Gonzalez"
+    role: "Director of Publications"
+  - name: "Thomas Fletcher"
+    role: "Director of Operations"
+    link: "https://www.linkedin.com/in/thomas-fletcher-34a634319/"
 ---
 
-[Mission statement — one or more paragraphs.]
+The AI Policy Collective gives American University students a place to engage with artificial intelligence and emerging technology policy. The field is changing fast, and its consequences reach every discipline. We want students of public policy, international affairs, and every other field to understand what AI means for their work.
+
+We're open to every AU student with an interest in technology and AI, whatever their major or background. As a nonpartisan organization, we welcome students from across the political spectrum. We're affiliated with the Center for Security, Innovation, and New Technology (CSINT) at AU's School of International Service.

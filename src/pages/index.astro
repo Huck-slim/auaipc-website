@@ -8,7 +8,7 @@ import EventCard from '../components/EventCard.astro';
 import PubRow from '../components/PubRow.astro';
 import ComingSoon from '../components/ComingSoon.astro';
 import { getPage, getEvents, getArticles } from '../lib/content';
-import { getLabels, href } from '../lib/site';
+import { getLabels, getSettings, href } from '../lib/site';
 
 const page = await getPage('home');
 const d = page.data as Record<string, any>;
@@ -17,7 +17,12 @@ const hasIntro = Boolean(page.body?.trim());
 const L = getLabels();
 const { featured } = await getEvents();
 const recent = (await getArticles()).slice(0, 3);
-const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?.link);
+const S = getSettings();
+const resolve = (link: string) => (link === 'interest_form' ? S.links.interest_form || '' : href(link));
+const btns = [d.primary_button, d.secondary_button]
+  .filter((b) => b?.label && b?.link)
+  .map((b) => ({ label: b.label, url: resolve(b.link) }))
+  .filter((b) => b.url);
 ---
 <Base title={d.page_title} description={d.page_description}>
   <section class="hero">
@@ -26,12 +31,12 @@ const btns = [d.primary_button, d.secondary_button].filter((b) => b?.label && b?
       <Logo class="seal" size={352} eager />
       <div class="copy">
         {d.eyebrow && <p class="eyebrow label">{d.eyebrow}</p>}
-        {d.headline && <h1 class="display">{d.headline}</h1>}
+        {d.headline && <h1 class:list={['display', { long: String(d.headline).length > 32 }]}>{d.headline}</h1>}
         {d.subheadline && <p class="sub">{d.subheadline}</p>}
         {btns.length > 0 && (
           <div class="actions">
             {btns.map((b, i) => (
-              <a class:list={['btn', i === 0 ? 'btn--red' : 'btn--ghost']} href={href(b.link)}>{b.label} <span class="arrow" aria-hidden="true">→</span></a>
+              <a class:list={['btn', i === 0 ? 'btn--red' : 'btn--ghost']} href={b.url} target={/^https?:/.test(b.url) ? '_blank' : undefined} rel={/^https?:/.test(b.url) ? 'noopener' : undefined}>{b.label} <span class="arrow" aria-hidden="true">→</span></a>
             ))}
           </div>
         )}

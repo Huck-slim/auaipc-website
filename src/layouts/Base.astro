@@ -17,13 +17,13 @@ const nav = [
   { to: '/fellowship/', label: L.nav?.fellowship },
   { to: '/publications/', label: L.nav?.publications },
 ].filter((n) => n.label);
-/* Social links: shown on the live site only once a URL is set in site-settings.yml.
-   In the local preview they always show (linking to "#") so the design is visible. */
-const social = (['linkedin', 'instagram'] as const)
-  .map((name) => ({ name, url: S.links[name] || (import.meta.env.DEV ? '#' : ''), label: L.footer?.[name] || name }))
-  .filter((x) => x.url);
+/* Icon links (header + footer): each shows only once its URL/address is set in site-settings.yml. */
+const social = [
+  { name: 'linkedin' as const, url: S.links.linkedin || '', label: L.footer?.linkedin || 'LinkedIn', external: true },
+  { name: 'instagram' as const, url: S.links.instagram || '', label: L.footer?.instagram || 'Instagram', external: true },
+  { name: 'email' as const, url: S.links.email ? `mailto:${S.links.email}` : '', label: L.footer?.email || 'Email', external: false },
+].filter((x) => x.url);
 const connect = [
-  { url: S.links.email ? `mailto:${S.links.email}` : '', label: L.footer?.email },
   { url: S.links.interest_form, label: L.footer?.interest_form },
   { url: S.links.engage, label: L.footer?.engage },
 ].filter((c) => c.url && c.label);
@@ -73,7 +73,7 @@ const ogImage = new URL(image ?? href('/og-image.png'), Astro.site);
           </ul>
           {social.length > 0 && (
             <ul class="social">
-              {social.map((x) => <li><a href={x.url} rel="noopener" target="_blank" aria-label={x.label} title={x.label}><SocialIcon name={x.name} /><span class="social-label">{x.label}</span></a></li>)}
+              {social.map((x) => <li><a href={x.url} rel="noopener" target={x.external ? "_blank" : undefined} aria-label={x.label} title={x.label}><SocialIcon name={x.name} /><span class="social-label">{x.label}</span></a></li>)}
             </ul>
           )}
         </nav>
@@ -100,7 +100,7 @@ const ogImage = new URL(image ?? href('/og-image.png'), Astro.site);
           <div>
             {L.footer?.connect_heading && <h2 class="label">{L.footer.connect_heading}</h2>}
             <ul>
-              {social.map((x) => <li><a class="with-icon" href={x.url} rel="noopener" target="_blank"><SocialIcon name={x.name} />{x.label}</a></li>)}
+              {social.map((x) => <li><a class="with-icon" href={x.url} rel="noopener" target={x.external ? "_blank" : undefined}><SocialIcon name={x.name} />{x.label}</a></li>)}
               {connect.map((c) => <li><a href={c.url} rel="noopener">{c.label}</a></li>)}
             </ul>
           </div>

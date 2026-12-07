@@ -2,7 +2,7 @@
 #  SHARED LABELS & MESSAGES
 #  Words that appear on more than one page: site name, navigation,
 #  buttons, footer, and "nothing here yet" messages.
-#  Replace each "[...]" placeholder with your own wording. Keep the quotes.
+#  Edit the text inside the quotes. Keep the quotes.
 # ─────────────────────────────────────────────────────────────
 
 site_name: "American University AI Policy Collective"
@@ -10,48 +10,48 @@ site_name_short: "AU AI Policy Collective"      # used in the header on small ph
 logo_alt: "American University AI Policy Collective logo"
 
 nav:
-  home: "[Home nav label]"
-  about: "[About nav label]"
-  events: "[Events nav label]"
-  fellowship: "[Fellowship nav label]"
-  publications: "[Publications nav label]"
-  menu_button: "[Menu button label]"
-  close_menu_button: "[Close menu button label]"
-  skip_to_content: "[Skip to content link]"
+  home: "Home"
+  about: "About"
+  events: "Events"
+  fellowship: "Fellowship"
+  publications: "Publications"
+  menu_button: "Menu"
+  close_menu_button: "Close"
+  skip_to_content: "Skip to content"
 
 buttons:
-  event_details: "[Event link button label]"       # default label for an event's registration/RSVP link
-  all_events: "[All events link label]"
-  all_publications: "[All publications link label]"
-  fellowship_link: "[Fellowship link label]"
-  apply: "[Apply button label]"
-  back_to_publications: "[Back to publications link label]"
+  event_details: "RSVP"       # default label for an event's registration/RSVP link
+  all_events: "All events"
+  all_publications: "All publications"
+  fellowship_link: "Explore the fellowship"
+  apply: "Apply now"
+  back_to_publications: "All publications"
 
 events:
-  date: "[Event date label]"
-  time: "[Event time label]"
-  location: "[Event location label]"
+  date: "Date"
+  time: "Time"
+  location: "Location"
 
 articles:
-  by: "[Byline prefix, e.g. 'By']"
-  and: "[Word joining two author names]"
-  minutes_read: "[Reading time label, e.g. {minutes} min read — {minutes} becomes a number]"
+  by: "By"
+  and: "and"
+  minutes_read: "{minutes} min read"   # {minutes} becomes a number
 
 fellowship:
-  status_open: "[Applications open badge]"
-  status_closed: "[Applications closed badge]"
+  status_open: "Applications open"
+  status_closed: "Applications not yet open"
 
 # Shown in place of ANY section that has nothing in it yet (no events,
-# no publications, no leaders listed, etc.). Empty sections are hidden.
+# no publications, no fellowship dates, etc.). Empty sections are hidden.
 coming_soon: "Coming Soon ;)"
 
 footer:
-  blurb: "[Footer blurb]"
-  explore_heading: "[Footer navigation heading]"
-  connect_heading: "[Footer contact heading]"
-  email: "[Email link label]"
+  blurb: "A nonpartisan student organization at American University, affiliated with the Center for Security, Innovation, and New Technology (CSINT)."
+  explore_heading: "Explore"
+  connect_heading: "Connect"
+  email: "Email us"
   instagram: "Instagram"
   linkedin: "LinkedIn"
-  interest_form: "[Interest form link label]"
-  engage: "[AU Engage link label]"
+  interest_form: "Express interest"
+  engage: "AU Engage"
   fine_print: "© {year} American University AI Policy Collective"   # {year} becomes the current year

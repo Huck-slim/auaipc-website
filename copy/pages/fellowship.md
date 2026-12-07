@@ -4,46 +4,38 @@
 #  The program overview is the text BELOW the second "---" line.
 #  Whether the Apply button shows is controlled in site-settings.yml.
 # ─────────────────────────────────────────────────────────────
-page_title: "[Fellowship page browser-tab title]"
-page_description: "[Fellowship page description]"
+page_title: "Fellowship"
+page_description: "A semester-long fellowship that helps AU students understand emerging technology, join the tech policy conversation, and publish their own work."
 
-eyebrow: "[Fellowship eyebrow]"
-headline: "[Fellowship headline]"
-subheadline: "[Fellowship subheadline]"
+eyebrow: "Fellowship"
+headline: "A semester inside tech policy"
+subheadline: "A semester-long program that helps policy-minded students understand emerging technology, join the conversation, and publish their own work."
 
-overview_heading: "[Program overview heading]"
+overview_heading: "Overview"
 
-format_heading: "[Format heading]"
+format_heading: "How it works"
 format_items:
-  - title: "[Format item 1 title]"
-    text: "[Format item 1 description]"
-  - title: "[Format item 2 title]"
-    text: "[Format item 2 description]"
-  - title: "[Format item 3 title]"
-    text: "[Format item 3 description]"
+  - title: "Attend"
+    text: "Join at least three Collective events during the semester: speaker events, panels, and discussions."
+  - title: "Write"
+    text: "Produce at least one piece of tech policy analysis. We'll publish it or help you place it with an outside publication."
+  - title: "Connect"
+    text: "Get access to our list of DC tech policy events, conferences, and internships, plus support to attend select conferences."
 
-eligibility_heading: "[Eligibility heading]"
+eligibility_heading: "Who can apply"
 eligibility: |
-  [Eligibility requirements. You can write a list:]
+  The fellowship is open to all American University students, in any year and any major. You don't need a technical background, just an interest in where technology and policy meet.
 
-  - [Requirement 1]
-  - [Requirement 2]
-  - [Requirement 3]
+timeline_heading: "Timeline"
+# Until dates are added, this section shows the "coming soon" message.
+# To add dates, replace [] with lines like:
+#   - when: "Jan 15"
+#     what: "Applications open"
+timeline: []
 
-timeline_heading: "[Timeline heading]"
-timeline:
-  - when: "[Timeline date 1]"
-    what: "[Timeline milestone 1]"
-  - when: "[Timeline date 2]"
-    what: "[Timeline milestone 2]"
-  - when: "[Timeline date 3]"
-    what: "[Timeline milestone 3]"
-  - when: "[Timeline date 4]"
-    what: "[Timeline milestone 4]"
-
-apply_heading: "[Apply section heading]"
-apply_text_open: "[Text shown while applications are open]"
-apply_text_closed: "[Text shown while applications are closed]"
+apply_heading: "Apply"
+apply_text_open: "Applications for the Spring 2027 cohort are open."
+apply_text_closed: "Applications aren't open yet. Follow us on Instagram and LinkedIn to hear when they launch."
 ---
 
-[Fellowship program overview — one or more paragraphs.]
+AI and other emerging technologies are reshaping politics, economics, and foreign affairs. Our fellowship gives AU students a structured way to learn how, and to start contributing ideas of their own. Over one semester, fellows attend talks and discussions with tech policy professionals, write and publish original analysis with our support, and build connections in Washington's tech policy community.

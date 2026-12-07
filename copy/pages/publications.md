@@ -4,11 +4,11 @@
 #  Articles themselves live in the content/articles folder.
 #  The introduction is the text BELOW the second "---" line.
 # ─────────────────────────────────────────────────────────────
-page_title: "[Publications page browser-tab title]"
-page_description: "[Publications page description]"
+page_title: "Publications"
+page_description: "Analysis and commentary from American University students on AI and emerging technology policy."
 
-eyebrow: "[Publications eyebrow]"
-headline: "[Publications headline]"
+eyebrow: "Publications"
+headline: "Student writing on tech policy"
 ---
 
-[Publications page introduction.]
+Analysis and commentary from AU students on AI and emerging technology policy.
