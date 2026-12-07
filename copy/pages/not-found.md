@@ -1,9 +1,9 @@
 ---
 # Shown when someone visits a page that doesn't exist (404).
-page_title: "[Page-not-found browser-tab title]"
-page_description: "[Page-not-found description]"
-headline: "[Page-not-found headline]"
-button_label: "[Page-not-found button label]"
+page_title: "Page not found"
+page_description: "This page doesn't exist."
+headline: "Page not found"
+button_label: "Back to home"
 ---
 
-[Page-not-found message.]
+The page you're looking for doesn't exist or has moved.
