@@ -31,4 +31,4 @@ publications_heading: "Student writing"
 
 AI regulation may be the defining policy issue of our lifetimes. Whatever your interests, from defense technology to international finance to criminal justice reform, AI will shape them. Our mission is to help AU students understand how emerging technologies will affect the issues they care about, and to get them involved in shaping the future of tech policy.
 
-We formally launch in Spring 2027. At the heart of our work is a semester-long fellowship that helps policy-minded students understand the impact of emerging technology, join the conversation, and publish their own work. We'll also bring tech policy professionals to speak on campus and host regular discussions about the future of tech policy in America and around the world.
+We formally launch in Spring 2027. We will be running a semester-long fellowship that helps policy-minded students understand the impact of emerging technology, join the conversation, and publish their own work. We'll also bring tech policy professionals to speak on campus and host regular discussions about the future of tech policy in America and around the world.
